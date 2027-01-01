@@ -9,6 +9,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ماجيك فون" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="no-referrer-when-downgrade" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Cairo -->
@@ -237,37 +242,6 @@
 
   <!-- Main Container (Mobile-First) -->
   <main class="relative z-10 max-w-md mx-auto px-4 pt-8 pb-6 space-y-6 animate-fade-in">
-    <!-- Quick Save Banner (appears automatically when opened by scanning QR) -->
-    <div
-      id="qr-save-banner"
-      class="hidden glass-card rounded-2xl p-3 border border-emerald-500/40 bg-emerald-500/10 items-center justify-between gap-2.5 animate-fade-in"
-    >
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-bookmark"></i>
-        </div>
-        <div class="text-right min-w-0">
-          <p class="text-xs font-bold text-white truncate">احفظ بطاقة ماجيك فون على هاتفك</p>
-          <p class="text-[10px] text-emerald-200/80 truncate">للوصول السريع في أي وقت بدون إعادة المسح</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button
-          onclick="openSaveAppModal()"
-          class="px-3 py-1.5 rounded-lg bg-gradient-to-l from-emerald-500 to-teal-400 text-dark-950 font-black text-[11px] hover:brightness-110 transition active:scale-95 whitespace-nowrap"
-        >
-          حفظ
-        </button>
-        <button
-          onclick="dismissQrSaveBanner()"
-          class="w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 flex items-center justify-center text-xs transition"
-          aria-label="إخفاء"
-        >
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-    </div>
-
     <!-- 1. Store Header -->
     <header class="glass-card rounded-3xl text-center relative overflow-hidden">
       <div class="h-1 w-full bg-gradient-to-l from-gold-400 via-electric-400 to-gold-500"></div>
@@ -329,16 +303,6 @@
             <span>مشاركة</span>
           </button>
         </div>
-
-        <!-- Save App Button -->
-        <button
-          id="save-app-btn"
-          onclick="openSaveAppModal()"
-          class="mt-3 w-full py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-sm font-bold flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-md shadow-emerald-500/10"
-        >
-          <i class="fa-solid fa-bookmark text-base"></i>
-          <span>حفظ التطبيق على جهازك</span>
-        </button>
       </div>
     </header>
 
@@ -356,21 +320,20 @@
             </span>
           </div>
           <p class="text-xs text-slate-400 mt-1">
-            حمّل التطبيق مباشرةً لتصفح العروض والطلبات بكل سهولة.
+            من الشريط الأصفر بالأسفل احفظ التطبيق أو جهة الاتصال أو الباركود الموحد في مكان واحد.
           </p>
         </div>
       </div>
 
-      <a
-        id="apk-download-btn"
-        href="https://www.mediafire.com/file/t8bqzf94nstcj9w/app-debug.apk/file"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="apk-pulse mt-4 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-gold-500 via-amber-500 to-gold-400 hover:from-gold-400 hover:to-amber-400 text-dark-950 font-black text-base flex items-center justify-center gap-3 shadow-lg shadow-gold-500/25 transition active:scale-[0.98]"
+      <button
+        id="save-all-yellow-btn"
+        type="button"
+        onclick="openSaveAppModal()"
+        class="apk-pulse mt-4 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-gold-500 via-amber-500 to-gold-400 hover:from-gold-400 hover:to-amber-400 text-dark-950 font-black text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-gold-500/25 transition active:scale-[0.98]"
       >
-        <i class="fa-solid fa-download text-lg"></i>
-        <span>تحميل التطبيق مباشرة (APK)</span>
-      </a>
+        <i class="fa-solid fa-bookmark text-lg"></i>
+        <span>حفظ الكل (التطبيق • جهة الاتصال • الباركود)</span>
+      </button>
 
       <!-- Helpful Install Note -->
       <div class="mt-3 p-3 rounded-xl bg-dark-950/60 border border-slate-800 flex items-start gap-2.5 text-[11px] text-slate-400 leading-relaxed">
@@ -397,20 +360,9 @@
 
     <!-- 4. Branch Phone Numbers -->
     <section class="glass-card rounded-3xl p-5">
-      <div class="flex items-center justify-between gap-2 mb-4">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="w-1.5 h-5 rounded-full bg-gold-400 shrink-0"></span>
-          <h2 class="font-bold text-white text-base truncate">أرقام الفروع والاتصال المباشر</h2>
-        </div>
-        <button
-          type="button"
-          onclick="downloadVCard()"
-          class="shrink-0 py-1.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-dark-950 border border-emerald-500/40 font-bold text-[11px] flex items-center gap-1.5 transition active:scale-95 whitespace-nowrap"
-          title="حفظ جميع الأرقام كجهة اتصال"
-        >
-          <i class="fa-solid fa-address-card"></i>
-          <span>حفظ جهة الاتصال</span>
-        </button>
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-1.5 h-5 rounded-full bg-gold-400"></span>
+        <h2 class="font-bold text-white text-base">أرقام الفروع والاتصال المباشر</h2>
       </div>
       <div id="branches-list" class="space-y-3">
         <!-- Populated dynamically via JS -->
@@ -486,17 +438,6 @@
     class="fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-gradient-to-tr from-gold-600 to-amber-400 text-dark-950 shadow-2xl shadow-gold-500/30 flex items-center justify-center hover:scale-105 active:scale-95 transition border-2 border-dark-900"
   >
     <i class="fa-solid fa-gear text-xl animate-[spin_10s_linear_infinite]"></i>
-  </button>
-
-  <!-- Floating Save App Button (shown automatically in public / QR-scan view) -->
-  <button
-    id="public-save-fab"
-    onclick="openSaveAppModal()"
-    title="حفظ التطبيق"
-    class="hidden fixed bottom-5 left-5 z-40 h-14 px-5 rounded-full bg-gradient-to-l from-emerald-500 to-teal-400 text-dark-950 font-black text-sm shadow-2xl shadow-emerald-500/40 items-center justify-center gap-2 hover:scale-105 active:scale-95 transition border-2 border-dark-900"
-  >
-    <i class="fa-solid fa-bookmark text-lg"></i>
-    <span>حفظ التطبيق</span>
   </button>
 
   <!-- Unified QR Code Modal -->
@@ -840,7 +781,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <!-- Save App Modal -->
+  <!-- Single Unified Save Modal -->
   <div id="save-app-modal" onclick="if (event.target === this) closeSaveAppModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="glass-card w-full max-w-sm rounded-3xl p-6 text-center relative border border-emerald-500/35 animate-fade-in">
       <button
@@ -852,54 +793,56 @@
       </button>
 
       <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-3">
-        <i class="fa-solid fa-mobile-screen-button"></i>
+        <i class="fa-solid fa-bookmark"></i>
       </div>
-      <h3 class="text-lg font-black text-white">حفظ التطبيق</h3>
-      <p class="text-xs text-slate-400 mt-1 mb-5">اختر الطريقة الأنسب لحفظ بطاقة ماجيك فون للوصول السريع</p>
+      <h3 class="text-lg font-black text-white">حفظ ماجيك فون</h3>
+      <p class="text-xs text-slate-400 mt-1 mb-5">كل خيارات الحفظ والتحميل في مكان واحد</p>
 
       <div class="space-y-2.5 text-right">
+        <!-- 1. Save / Download App -->
+        <a
+          id="save-modal-apk-link"
+          href="https://www.mediafire.com/file/t8bqzf94nstcj9w/app-debug.apk/file"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3 px-4 rounded-xl bg-gradient-to-l from-gold-500 to-amber-400 hover:brightness-110 text-dark-950 font-black text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]"
+        >
+          <i class="fa-brands fa-android text-lg"></i>
+          <span>تحميل تطبيق الأندرويد (APK)</span>
+        </a>
+
         <button
           id="install-pwa-btn"
           onclick="triggerInstallPrompt()"
-          class="w-full py-3 px-4 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-dark-950 font-black text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]"
+          class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]"
         >
-          <i class="fa-solid fa-square-plus text-base"></i>
-          <span>إضافة إلى الشاشة الرئيسية</span>
+          <i class="fa-solid fa-mobile-screen-button text-base"></i>
+          <span>تثبيت البطاقة على الشاشة الرئيسية</span>
         </button>
 
+        <!-- 2. Save Contact -->
         <button
           onclick="downloadVCard()"
-          class="w-full py-2.5 px-4 rounded-xl bg-dark-800 hover:bg-slate-700 border border-gold-500/35 text-gold-400 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]"
+          class="w-full py-2.5 px-4 rounded-xl bg-dark-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]"
         >
-          <i class="fa-solid fa-address-card text-base"></i>
-          <span>حفظ جهة الاتصال (vCard)</span>
+          <i class="fa-solid fa-address-card text-gold-400 text-base"></i>
+          <span>حفظ جهة الاتصال (جميع الفروع)</span>
         </button>
 
+        <!-- 3. Save Unified QR Code -->
         <button
-          onclick="saveAppCopyHtml()"
-          class="w-full py-2.5 px-4 rounded-xl bg-dark-800 hover:bg-slate-700 border border-electric-500/35 text-electric-400 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]"
+          onclick="saveQrDirectlyFromModal()"
+          class="w-full py-2.5 px-4 rounded-xl bg-dark-800 hover:bg-slate-700 border border-electric-500/35 text-electric-300 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]"
         >
-          <i class="fa-solid fa-floppy-disk text-base"></i>
-          <span>حفظ نسخة من التطبيق (HTML)</span>
+          <i class="fa-solid fa-qrcode text-base"></i>
+          <span>حفظ الباركود الموحد (PNG)</span>
         </button>
       </div>
 
-      <!-- Platform instructions -->
-      <div id="save-app-guide" class="mt-4 p-3 rounded-xl bg-dark-950/70 border border-slate-800 text-right text-[11px] text-slate-300 leading-relaxed space-y-2 transition">
-        <p class="font-bold text-emerald-400 flex items-center gap-1.5">
-          <i class="fa-solid fa-circle-info"></i>
-          <span>طريقة التثبيت اليدوي على الشاشة الرئيسية:</span>
-        </p>
-        <p>
-          <strong class="text-white">أندرويد (Chrome):</strong>
-          اضغط القائمة <span class="text-gold-400 font-bold">(⋮)</span> ثم اختر
-          <span class="text-gold-400 font-bold">«إضافة إلى الشاشة الرئيسية»</span>.
-        </p>
-        <p>
-          <strong class="text-white">آيفون (Safari):</strong>
-          اضغط زر المشاركة <span class="text-electric-400 font-bold">↑</span> ثم اختر
-          <span class="text-electric-400 font-bold">«إضافة إلى الشاشة الرئيسية»</span>.
-        </p>
+      <!-- Compact Install Instructions -->
+      <div id="save-app-guide" class="hidden mt-4 p-3 rounded-xl bg-dark-950/75 border border-slate-800 text-right text-[11px] text-slate-300 leading-relaxed space-y-1.5">
+        <p><strong class="text-white">أندرويد (Chrome):</strong> القائمة <span class="text-gold-400 font-bold">(⋮)</span> ← <span class="text-gold-400 font-bold">إضافة إلى الشاشة الرئيسية</span>.</p>
+        <p><strong class="text-white">آيفون (Safari):</strong> زر المشاركة <span class="text-electric-400 font-bold">↑</span> ← <span class="text-electric-400 font-bold">إضافة إلى الشاشة الرئيسية</span>.</p>
       </div>
     </div>
   </div>
@@ -1142,14 +1085,6 @@
       showToast(val ? 'تم تحديث رابط الباركود الموحد' : 'تمت العودة للرابط الحالي');
     }
 
-    function dismissQrSaveBanner() {
-      const banner = document.getElementById('qr-save-banner');
-      if (banner) {
-        banner.classList.add('hidden');
-        banner.classList.remove('flex');
-      }
-    }
-
     function applyViewModeRestrictions() {
       if (!isPublicView()) return;
       const toggleBtn = document.getElementById('admin-toggle-btn');
@@ -1160,22 +1095,37 @@
       if (adminModal) adminModal.remove();
       const footerSub = document.getElementById('footer-subtitle');
       if (footerSub) footerSub.textContent = 'بطاقة تواصل رقمية موحدة';
-
-      // Show prominent Save App button & top quick-save banner when opened via QR scan
-      const publicFab = document.getElementById('public-save-fab');
-      if (publicFab) {
-        publicFab.classList.remove('hidden');
-        publicFab.classList.add('flex');
-      }
-      const saveBanner = document.getElementById('qr-save-banner');
-      if (saveBanner) {
-        saveBanner.classList.remove('hidden');
-        saveBanner.classList.add('flex');
-      }
     }
 
     function copyPageUrl() {
       copyText(getPublicCardUrl(), 'تم نسخ رابط الصفحة للعملاء بنجاح');
+    }
+
+    // Security helpers (XSS & URL protocol protection)
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(raw, allowTel = false) {
+      const s = String(raw ?? '').trim();
+      if (!s) return '#';
+      if (allowTel && /^tel:[0-9+*#()\s-]+$/i.test(s)) return s;
+      try {
+        const u = new URL(s, window.location.href);
+        if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+        if (allowTel && (u.protocol === 'tel:' || u.protocol === 'mailto:')) return u.href;
+      } catch (e) {}
+      return '#';
+    }
+
+    function safeClassTokens(cls, fallback) {
+      const cleaned = String(cls ?? '').replace(/[^a-zA-Z0-9\s:/\-_]/g, '').trim();
+      return cleaned || fallback;
     }
 
     // Render Main UI
@@ -1187,86 +1137,145 @@
       document.getElementById('store-tagline-display').textContent = storeData.tagline;
       document.getElementById('store-logo-img').src = storeData.logo || DEFAULT_DATA.logo;
 
-      // APK Link
-      document.getElementById('apk-download-btn').href = storeData.apkUrl || '#';
+      // APK Link inside unified Save modal
+      const apkModalLink = document.getElementById('save-modal-apk-link');
+      if (apkModalLink) apkModalLink.href = safeUrl(storeData.apkUrl || DEFAULT_DATA.apkUrl || '#');
 
-      // Socials Grid
+      // Official Brand App Icon SVGs for Social Media
+      const SOCIAL_BRAND_SVGS = {
+        whatsapp: `<svg viewBox="0 0 48 48" class="w-11 h-11 drop-shadow-md" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#25D366"/>
+          <path fill="#FFFFFF" d="M24 9.5c-7.95 0-14.4 6.45-14.4 14.4 0 2.54.66 5.02 1.92 7.2L9.5 38.5l7.59-1.99A14.34 14.34 0 0 0 24 38.3c7.95 0 14.4-6.45 14.4-14.4S31.95 9.5 24 9.5zm0 26.2c-2.22 0-4.38-.6-6.28-1.72l-.45-.27-4.51 1.18 1.2-4.39-.29-.46a11.73 11.73 0 0 1-1.8-6.14c0-6.51 5.3-11.81 11.81-11.81 3.16 0 6.13 1.23 8.36 3.46a11.73 11.73 0 0 1 3.45 8.35c0 6.51-5.3 11.8-11.49 11.8zm6.47-8.84c-.35-.18-2.1-1.03-2.42-1.15-.33-.12-.57-.18-.81.18-.24.36-.92 1.15-1.13 1.39-.21.24-.42.27-.77.09-.35-.18-1.5-.55-2.85-1.76-1.05-.94-1.76-2.1-1.97-2.45-.21-.36-.02-.55.16-.73.16-.16.35-.42.53-.62.18-.21.24-.36.35-.6.12-.24.06-.45-.03-.63-.09-.18-.81-1.94-1.1-2.66-.29-.7-.59-.6-.81-.61h-.69c-.24 0-.62.09-.95.45-.33.36-1.25 1.22-1.25 2.97s1.28 3.45 1.46 3.69c.18.24 2.52 3.85 6.11 5.4.85.37 1.52.59 2.04.75.86.27 1.64.23 2.26.14.69-.1 2.1-.86 2.4-1.69.3-.83.3-1.54.21-1.69-.09-.15-.33-.24-.68-.42z"/>
+        </svg>`,
+        facebook: `<svg viewBox="0 0 48 48" class="w-11 h-11 drop-shadow-md" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#1877F2"/>
+          <path fill="#FFFFFF" d="M31.6 30.8l1.1-7.2h-6.9v-4.7c0-2 1-3.9 4.1-3.9H33V8.9s-2.9-.5-5.6-.5c-5.7 0-9.5 3.5-9.5 9.7v5.5h-6.4v7.2h6.4V48h7.9V30.8h5.8z"/>
+        </svg>`,
+        instagram: `<svg viewBox="0 0 48 48" class="w-11 h-11 drop-shadow-md" aria-hidden="true">
+          <defs>
+            <radialGradient id="ig-brand-grad" cx="30%" cy="107%" r="150%">
+              <stop offset="0%" stop-color="#FDF497"/>
+              <stop offset="5%" stop-color="#FDF497"/>
+              <stop offset="45%" stop-color="#FD5949"/>
+              <stop offset="60%" stop-color="#D6249F"/>
+              <stop offset="90%" stop-color="#285AEB"/>
+            </radialGradient>
+          </defs>
+          <rect width="48" height="48" rx="12" fill="url(#ig-brand-grad)"/>
+          <rect x="11" y="11" width="26" height="26" rx="7.5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+          <circle cx="24" cy="24" r="6.2" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+          <circle cx="31.5" cy="16.5" r="2" fill="#FFFFFF"/>
+        </svg>`,
+        tiktok: `<svg viewBox="0 0 48 48" class="w-11 h-11 drop-shadow-md" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#010101" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+          <path fill="#25F4EE" d="M32.4 17.5a7.3 7.3 0 0 1-4.3-1.4v12.1a7.9 7.9 0 1 1-6.8-7.8v4.2a3.8 3.8 0 1 0 2.7 3.6V10.5h4.1a7.3 7.3 0 0 0 4.3 3v4z" transform="translate(-1.2,-0.8)"/>
+          <path fill="#FE2C55" d="M32.4 17.5a7.3 7.3 0 0 1-4.3-1.4v12.1a7.9 7.9 0 1 1-6.8-7.8v4.2a3.8 3.8 0 1 0 2.7 3.6V10.5h4.1a7.3 7.3 0 0 0 4.3 3v4z" transform="translate(1.2,0.8)"/>
+          <path fill="#FFFFFF" d="M32.4 17.5a7.3 7.3 0 0 1-4.3-1.4v12.1a7.9 7.9 0 1 1-6.8-7.8v4.2a3.8 3.8 0 1 0 2.7 3.6V10.5h4.1a7.3 7.3 0 0 0 4.3 3v4z"/>
+        </svg>`,
+        telegram: `<svg viewBox="0 0 48 48" class="w-11 h-11 drop-shadow-md" aria-hidden="true">
+          <defs>
+            <linearGradient id="tg-brand-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#37AEE2"/>
+              <stop offset="100%" stop-color="#1E96C8"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="12" fill="url(#tg-brand-grad)"/>
+          <path fill="#FFFFFF" d="M34.7 13.4L11.2 22.5c-1.6.6-1.6 1.5-.3 1.9l6 1.9 13.9-8.8c.7-.4 1.3-.2.8.3L20.4 27.9l-.4 6.2c.6 0 .9-.3 1.3-.6l3-2.9 6.3 4.6c1.2.6 2 .3 2.3-1.1l4.1-19.2c.4-1.7-.7-2.4-2.3-1.5z"/>
+        </svg>`,
+        youtube: `<svg viewBox="0 0 48 48" class="w-11 h-11 drop-shadow-md" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#FF0000"/>
+          <path fill="#FFFFFF" d="M36.8 17.6a3.9 3.9 0 0 0-2.7-2.8C31.7 14.2 24 14.2 24 14.2s-7.7 0-10.1.6a3.9 3.9 0 0 0-2.7 2.8A41.2 41.2 0 0 0 10.6 24a41.2 41.2 0 0 0 .6 6.4 3.9 3.9 0 0 0 2.7 2.8c2.4.6 10.1.6 10.1.6s7.7 0 10.1-.6a3.9 3.9 0 0 0 2.7-2.8 41.2 41.2 0 0 0 .6-6.4 41.2 41.2 0 0 0-.6-6.4zM21.2 28.2v-8.4l7.2 4.2-7.2 4.2z"/>
+        </svg>`
+      };
+
+      // Socials Grid (XSS-safe with official brand logos)
       const socialsGrid = document.getElementById('social-links-grid');
       socialsGrid.innerHTML = '';
-      storeData.socials.forEach(s => {
-        if (!s.url) return;
+      (Array.isArray(storeData.socials) ? storeData.socials : []).forEach(s => {
+        if (!s || !s.url) return;
+        const href = safeUrl(s.url);
+        if (href === '#') return;
         const a = document.createElement('a');
-        a.href = s.url;
+        a.href = href;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.className = `glass-card-hover flex flex-col items-center justify-center gap-2 py-3.5 px-2 rounded-2xl border ${s.bg || 'bg-slate-800/50 border-slate-700'} text-center`;
-        a.innerHTML = `
-          <i class="${s.icon} text-2xl ${s.color}"></i>
-          <span class="text-xs font-bold text-slate-200">${s.label}</span>
-        `;
+        a.className = 'glass-card-hover flex flex-col items-center justify-center gap-2 py-3.5 px-2 rounded-2xl border border-slate-700/70 bg-dark-950/60 hover:border-gold-500/40 text-center group transition active:scale-95';
+
+        const iconKey = String(s.id || '').toLowerCase();
+        const brandSvg = SOCIAL_BRAND_SVGS[iconKey];
+        if (brandSvg) {
+          const wrap = document.createElement('div');
+          wrap.className = 'transition-transform duration-200 group-hover:scale-110';
+          wrap.innerHTML = brandSvg;
+          a.appendChild(wrap);
+        } else {
+          const icon = document.createElement('i');
+          icon.className = `${safeClassTokens(s.icon, 'fa-solid fa-link')} text-2xl ${safeClassTokens(s.color, 'text-slate-200')}`;
+          a.appendChild(icon);
+        }
+
+        const label = document.createElement('span');
+        label.className = 'text-xs font-bold text-slate-200';
+        label.textContent = s.label || '';
+        a.appendChild(label);
         socialsGrid.appendChild(a);
       });
 
-      // Branches List
+      // Branches List (XSS-safe)
       const branchesList = document.getElementById('branches-list');
       branchesList.innerHTML = '';
-      storeData.branches.forEach((b, idx) => {
+      (Array.isArray(storeData.branches) ? storeData.branches : []).forEach(b => {
+        if (!b) return;
+        const cleanPhone = String(b.phone || '').replace(/[^0-9+*#\s-]/g, '');
         const div = document.createElement('div');
-        div.className = 'flex items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-dark-950/60 border border-slate-800 hover:border-gold-500/40 transition';
+        div.className = 'flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-dark-950/60 border border-slate-800 hover:border-gold-500/40 transition';
         div.innerHTML = `
-          <div class="min-w-0 flex-1">
-            <p class="text-xs text-slate-400 truncate">${b.name}</p>
-            <p class="text-base font-black text-white tracking-wider mt-0.5 text-right" dir="ltr">${b.phone}</p>
+          <div class="min-w-0">
+            <p class="text-xs text-slate-400 truncate">${escapeHtml(b.name)}</p>
+            <p class="text-base font-black text-white tracking-wider mt-0.5 text-right" dir="ltr">${escapeHtml(cleanPhone)}</p>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onclick="downloadBranchVCard(${idx})"
-              title="حفظ هذا الرقم في جهات الاتصال"
-              class="py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-dark-950 border border-emerald-500/40 font-bold text-xs flex items-center gap-1.5 transition active:scale-95"
-            >
-              <i class="fa-solid fa-user-plus"></i>
-              <span class="hidden sm:inline">حفظ</span>
-            </button>
-            <a
-              href="tel:${b.phone}"
-              class="py-2.5 px-3.5 rounded-xl bg-gold-500/15 hover:bg-gold-500 text-gold-400 hover:text-dark-950 border border-gold-500/40 font-bold text-xs flex items-center gap-1.5 transition active:scale-95"
-            >
-              <i class="fa-solid fa-phone"></i>
-              <span>اتصال</span>
-            </a>
-          </div>
+          <a
+            href="${safeUrl('tel:' + cleanPhone.replace(/\s+/g, ''), true)}"
+            class="shrink-0 py-2.5 px-4 rounded-xl bg-gold-500/15 hover:bg-gold-500 text-gold-400 hover:text-dark-950 border border-gold-500/40 font-bold text-xs flex items-center gap-2 transition active:scale-95"
+          >
+            <i class="fa-solid fa-phone"></i>
+            <span>اتصال</span>
+          </a>
         `;
         branchesList.appendChild(div);
       });
 
-      // Wallets List
+      // Wallets List (XSS-safe, no inline onclick injection)
       const walletsList = document.getElementById('wallets-list');
       walletsList.innerHTML = '';
-      storeData.wallets.forEach(w => {
+      (Array.isArray(storeData.wallets) ? storeData.wallets : []).forEach(w => {
+        if (!w) return;
+        const numStr = String(w.number || '');
+        const isHttp = /^https?:\/\//i.test(numStr);
+        const safeHref = isHttp ? safeUrl(numStr) : '#';
         const div = document.createElement('div');
         div.className = 'flex items-center justify-between gap-3 p-3 rounded-2xl bg-dark-950/60 border border-slate-800 hover:border-emerald-500/40 transition';
         div.innerHTML = `
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-slate-800/80 flex items-center justify-center shrink-0 ${w.color || 'text-emerald-400'}">
-              <i class="${w.icon || 'fa-solid fa-wallet'} text-sm"></i>
+            <div class="w-9 h-9 rounded-xl bg-slate-800/80 flex items-center justify-center shrink-0 ${safeClassTokens(w.color, 'text-emerald-400')}">
+              <i class="${safeClassTokens(w.icon, 'fa-solid fa-wallet')} text-sm"></i>
             </div>
             <div class="min-w-0">
-              <p class="text-[11px] text-slate-400 truncate">${w.provider}</p>
-              <p class="text-sm font-bold text-white tracking-wide truncate" dir="ltr">${w.number}</p>
+              <p class="text-[11px] text-slate-400 truncate">${escapeHtml(w.provider)}</p>
+              <p class="text-sm font-bold text-white tracking-wide truncate" dir="ltr">${escapeHtml(numStr)}</p>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            ${/^https?:\/\//i.test(w.number) ? `<a href="${w.number}" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-400 hover:text-dark-950 border border-sky-500/30 font-bold text-xs flex items-center gap-1 transition active:scale-95"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>فتح</span></a>` : ''}
-            <button
-              onclick="copyText('${w.number.replace(/'/g, "\\'")}', 'تم النسخ بنجاح')"
-              class="py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-dark-950 border border-emerald-500/30 font-bold text-xs flex items-center gap-1.5 transition active:scale-95"
-            >
-              <i class="fa-regular fa-copy"></i>
-              <span>نسخ</span>
-            </button>
+          <div class="flex items-center gap-1.5 shrink-0 wallet-actions">
+            ${isHttp && safeHref !== '#' ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-400 hover:text-dark-950 border border-sky-500/30 font-bold text-xs flex items-center gap-1 transition active:scale-95"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>فتح</span></a>` : ''}
           </div>
         `;
+        const actions = div.querySelector('.wallet-actions');
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-dark-950 border border-emerald-500/30 font-bold text-xs flex items-center gap-1.5 transition active:scale-95';
+        copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i><span>نسخ</span>';
+        copyBtn.addEventListener('click', () => copyText(numStr, 'تم النسخ بنجاح'));
+        actions.appendChild(copyBtn);
         walletsList.appendChild(div);
       });
 
@@ -1633,14 +1642,52 @@
       modal.classList.remove('flex');
     }
 
+    const PIN_LOCK_KEY = 'magic_phone_pin_lock_v1';
+    const PIN_MAX_ATTEMPTS = 5;
+    const PIN_LOCK_MS = 5 * 60 * 1000; // 5 minutes
+
+    function getPinLockState() {
+      try {
+        const raw = localStorage.getItem(PIN_LOCK_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { attempts: 0, lockedUntil: 0 };
+    }
+
+    function setPinLockState(state) {
+      try {
+        localStorage.setItem(PIN_LOCK_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
     function verifyAdminPin() {
       const input = document.getElementById('pin-input');
       const err = document.getElementById('pin-error');
+      const now = Date.now();
+      const state = getPinLockState();
+
+      if (state.lockedUntil && now < state.lockedUntil) {
+        const minsLeft = Math.max(1, Math.ceil((state.lockedUntil - now) / 60000));
+        err.textContent = `تم إيقاف المحاولات مؤقتاً لحماية الحساب. حاول بعد ${minsLeft} دقيقة.`;
+        err.classList.remove('hidden');
+        input.value = '';
+        return;
+      }
+
       const expected = (storeData.adminPin || DEFAULT_DATA.adminPin || '1234').toString();
       if (input.value.trim() === expected) {
+        setPinLockState({ attempts: 0, lockedUntil: 0 });
         closePinModal();
         openAdminModal();
       } else {
+        const attempts = (state.attempts || 0) + 1;
+        if (attempts >= PIN_MAX_ATTEMPTS) {
+          setPinLockState({ attempts: 0, lockedUntil: now + PIN_LOCK_MS });
+          err.textContent = 'تجاوزت 5 محاولات خاطئة. تم القفل لمدة 5 دقائق للحماية.';
+        } else {
+          setPinLockState({ attempts, lockedUntil: 0 });
+          err.textContent = `رمز الدخول غير صحيح (${attempts}/${PIN_MAX_ATTEMPTS})`;
+        }
         err.classList.remove('hidden');
         input.value = '';
         input.focus();
@@ -1920,6 +1967,7 @@
     function copyCurrentDataJson() {
       const data = collectCurrentFormData();
       const copyObj = Object.assign({}, data);
+      if (copyObj.adminPin) copyObj.adminPin = '[محمي]';
       if (copyObj.logo && copyObj.logo.startsWith('data:')) {
         copyObj.logo = '[الشعار الحالي المضمّن]';
       }
@@ -2044,17 +2092,35 @@
       }
     }
 
-    // Save App Modal & Actions
+    // Single Unified Save Modal Actions
     let deferredInstallPrompt = null;
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
+      const btn = document.getElementById('install-pwa-btn');
+      if (btn) {
+        btn.classList.add('ring-2', 'ring-emerald-400/70');
+      }
+    });
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      showToast('تم تثبيت تطبيق ماجيك فون على الشاشة الرئيسية بنجاح');
+      closeSaveAppModal();
     });
 
     function openSaveAppModal() {
       const modal = document.getElementById('save-app-modal');
       if (!modal) return;
+      const apkLink = document.getElementById('save-modal-apk-link');
+      if (apkLink) apkLink.href = safeUrl(storeData.apkUrl || DEFAULT_DATA.apkUrl || '#');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -2079,42 +2145,11 @@
       }
       const guide = document.getElementById('save-app-guide');
       if (guide) {
-        guide.classList.add('ring-2', 'ring-emerald-400/70');
-        setTimeout(() => guide.classList.remove('ring-2', 'ring-emerald-400/70'), 1800);
+        guide.classList.remove('hidden');
+        guide.classList.add('ring-2', 'ring-emerald-400/60');
+        setTimeout(() => guide.classList.remove('ring-2', 'ring-emerald-400/60'), 1600);
       }
       showToast('اتبع خطوات الإضافة للشاشة الرئيسية بالأسفل');
-    }
-
-    function downloadBranchVCard(idx) {
-      const b = Array.isArray(storeData.branches) ? storeData.branches[idx] : null;
-      if (!b || !b.phone) return;
-      const storeName = (storeData.name || DEFAULT_DATA.name || 'ماجيك فون').trim();
-      const contactName = b.name ? `${storeName} - ${b.name.trim()}` : storeName;
-      const address = (storeData.location && storeData.location.address) ? storeData.location.address.trim() : '';
-      const url = getPublicCardUrl();
-      const cleanPhone = String(b.phone).replace(/\s+/g, '');
-
-      const lines = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        `FN:${contactName}`,
-        `ORG:${storeName}`,
-        `TEL;TYPE=CELL:${cleanPhone}`,
-      ];
-      if (address) lines.push(`ADR;TYPE=WORK:;;${address};;;`);
-      if (url && /^https?:/i.test(url)) lines.push(`URL:${url}`);
-      lines.push('END:VCARD');
-
-      const blob = new Blob([lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' });
-      const dlUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = dlUrl;
-      a.download = `magic-phone-branch-${idx + 1}.vcf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(dlUrl), 1000);
-      showToast(`تم حفظ رقم ${b.name || 'الفرع'} في جهات الاتصال`);
     }
 
     function downloadVCard() {
@@ -2154,29 +2189,12 @@
       showToast('تم حفظ جهة الاتصال (magic-phone.vcf)');
     }
 
-    function saveAppCopyHtml() {
-      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const startMarker = '/* __DEFAULT_DATA_START__ */';
-      const endMarker = '/* __DEFAULT_DATA_END__ */';
-      const sIdx = fullHtml.indexOf(startMarker);
-      const eIdx = fullHtml.indexOf(endMarker);
-
-      let exportedHtml = fullHtml;
-      if (sIdx !== -1 && eIdx !== -1) {
-        const newDefaultBlock = `${startMarker}\n    const DEFAULT_DATA = ${JSON.stringify(storeData, null, 2)};\n    ${endMarker}`;
-        exportedHtml = fullHtml.slice(0, sIdx) + newDefaultBlock + fullHtml.slice(eIdx + endMarker.length);
-      }
-
-      const blob = new Blob([exportedHtml], { type: 'text/html;charset=utf-8' });
-      const dlUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = dlUrl;
-      a.download = 'magic-phone-app.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(dlUrl), 1000);
-      showToast('تم حفظ نسخة التطبيق (magic-phone-app.html)');
+    function saveQrDirectlyFromModal() {
+      showToast('جارٍ تجهيز الباركود الموحد...');
+      generateUnifiedQr();
+      setTimeout(() => {
+        downloadQrPng();
+      }, 350);
     }
 
     // Initialize on Load
